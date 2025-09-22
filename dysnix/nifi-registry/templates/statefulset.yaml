@@ -326,6 +326,11 @@ spec:
               mountPath: /opt/nifi-registry/nifi-registry-current/flow_storage
               subPath: flow_storage
             {{ end }}
+            {{ if .Values.persistence.enabled }}
+            - name: registry-creds
+              mountPath: /opt/certs
+              readOnly: true
+            {{ end }}
             {{- if .Values.flowProvider.git.ssh.secretName }}
             - name: ssh-secret
               mountPath: /sshSecret
@@ -427,6 +432,9 @@ spec:
 {{ toYaml .Values.certManager.resources | indent 12 }}
         {{- /* if .Values.certManager.enabled */}}{{ end }}
       volumes:
+      - name: registry-creds
+        secret:
+          secretName: nifi-registry-tls-secret
       {{- if .Values.flowProvider.git.ssh.secretName }}
       - name: ssh-secret
         secret:
