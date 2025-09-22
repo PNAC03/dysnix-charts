@@ -5,6 +5,7 @@
 replicaCount: 1
 
 image:
+  # image should contain support for proxy
   repository: adityacharan/nifi-reg-test-with-proxy
   pullPolicy: IfNotPresent
   tag: "v1"
